@@ -1,6 +1,13 @@
 /** Shown in More → What's new, and once after each update. Newest first. */
 export const CHANGES = [
     {
+        version: '2.18.1-dre.2',
+        items: [
+            "Fixed: picking a connection profile in Quick switch only changed the dropdown — the model stayed put. The profile select is now also given a real change event, so the profile actually applies.",
+            'Quick switch now lists None among the connection profiles, so the profile can be reset to none here (for MemoryBooks) without opening the API Connections panel. Picking it leaves the model as it is.',
+        ],
+    },
+    {
         version: '2.18.1-dre.1',
         items: [
             "Dre's fork, now on upstream 2.18.1: the bottom tab bar is still gone on phones — no tucking, no arrow. More, Characters, Lorebooks and Presets live in the More sheet now, reached from the top bar, and the chat runs to the bottom of the screen.",

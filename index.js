@@ -6121,6 +6121,11 @@ function pickFromSelect(select, value) {
     select.value = value;
     $j()(select).trigger('change');
     select.dispatchEvent(new Event('input', { bubbles: true }));
+    // SillyTavern's Connection Manager listens for the profile select with a
+    // native addEventListener('change'), which jQuery's trigger never reaches,
+    // so also fire a real change event. Without it a profile picked here only
+    // changed the dropdown, never the model.
+    select.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
 const PRESET_SELECTS = {
@@ -6353,9 +6358,17 @@ function openQuickSwitch() {
             rows.push(row('smile', t('Persona'), personaName, () => openPersonaChooser()));
             const profiles = document.getElementById('connection_profiles');
             if (profiles && optionsOf(profiles).length) {
+                // The stock select has a "None" option with an empty value, which
+                // optionsOf skips. List it first so the profile can be reset to
+                // none here, the way the API Connections panel does.
+                const noneOption = Array.from(profiles.options).find(option => option.value === '');
+                const profileOptions = [
+                    ...(noneOption ? [{ value: '', label: noneOption.textContent.trim() || t('None') }] : []),
+                    ...optionsOf(profiles),
+                ];
                 rows.push(row('plug', t('Connection profile'), profiles.selectedOptions[0]?.textContent.trim(), () => openChoiceSheet({
                     title: t('Connection profile'),
-                    options: optionsOf(profiles),
+                    options: profileOptions,
                     current: profiles.value,
                     onPick: value => pickFromSelect(profiles, value),
                 })));

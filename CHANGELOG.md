@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.18.1-dre.2
+
+- **Fixed: Quick switch connection profiles now actually apply.** Picking a profile in Quick switch only changed the dropdown — the model stayed put. The profile select is now also given a real change event, so the profile applies, model and preset included.
+- **Quick switch lists None among the connection profiles.** Picking it resets the profile to none, the way the API Connections panel does, and leaves the model as it is — for MemoryBooks, after changing profiles.
+
 ## 2.18.1-dre.1
 
 Dre's fork, rebased on upstream Pocket Tavern 2.18.1. Everything from 2.17.1-dre.1 below, plus upstream's 2.18.0 and 2.18.1, with two fork adjustments:
